@@ -26,24 +26,6 @@ public class AuthController {
         this.authService = authService;
     }
 
-    @GetMapping("/home")
-    public String home(){
-        return "This is a public home page!";
-    }
-
-    @GetMapping("/dashboard")
-    @PreAuthorize("isAuthenticated()")
-    public String dashboard(){
-        String user = SecurityContextHolder.getContext().getAuthentication().getName();
-        return "Welcome to the dashboard, " + user + "!";
-    }
-
-    @GetMapping("/user-management")
-    @PreAuthorize("hasRole('ADMIN')")
-    public String userManagement(){
-        return "Hello admin! this is the user management page!";
-    }
-
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@Valid @RequestBody RegisterRequest req, BindingResult bindingResult){
         if (bindingResult.hasErrors()) {

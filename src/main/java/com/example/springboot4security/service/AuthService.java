@@ -19,11 +19,11 @@ public class AuthService {
     }
 
     public void userRegistration(RegisterRequest req) {
-        if (userRepository.findByUsername(req.getUsername()).isPresent()) {
-            throw new UsernameAlreadyExistsException(req.getUsername());
+        if (userRepository.findByUsername(req.username()).isPresent()) {
+            throw new UsernameAlreadyExistsException(req.username());
         }
-        User user = new User(req.getUsername(),
-                encoder.encode(req.getPassword()),
+        User user = new User(req.username(),
+                encoder.encode(req.password()),
                 Role.USER);
         userRepository.save(user);
     }
