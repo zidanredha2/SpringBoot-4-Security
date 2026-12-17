@@ -8,6 +8,8 @@ import com.example.springboot4security.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class AuthService {
     private final UserRepository userRepository;
@@ -18,13 +20,17 @@ public class AuthService {
         this.encoder = encoder;
     }
 
-    public void userRegistration(RegisterRequest req) {
+    public User userRegistration(RegisterRequest req) {
         if (userRepository.findByUsername(req.username()).isPresent()) {
             throw new UsernameAlreadyExistsException(req.username());
         }
         User user = new User(req.username(),
                 encoder.encode(req.password()),
                 Role.USER);
-        userRepository.save(user);
+        return userRepository.save(user);
+    }
+
+    public Optional<User> getUser(String username){
+        return userRepository.findByUsername(username);
     }
 }

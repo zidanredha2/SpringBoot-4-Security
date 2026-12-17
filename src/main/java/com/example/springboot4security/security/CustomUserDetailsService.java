@@ -1,4 +1,4 @@
-package com.example.springboot4security.service;
+package com.example.springboot4security.security;
 
 import com.example.springboot4security.model.User;
 import com.example.springboot4security.repository.UserRepository;
